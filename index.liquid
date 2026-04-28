@@ -1,23 +1,22 @@
 ---
 layout: layout.liquid
-title: Random Name Generator
+title: Name Generator
 ---
 
-<main class="bg-gray-100 flex items-center justify-center h-screen">
-  <div 
-    x-data="{
-      names: ['Emily', 'Josh', 'Mia', 'Ethan', 'Ava', 'Noah', 'Sophia', 'Lucas', 'Olivia', 'Liam'],
-      selected: 'Click the button!'
-    }"
-    class="bg-white p-6 rounded-lg shadow text-center"
-  >
-    <h1 class="text-3xl font-bold mb-4" x-text="selected"></h1>
+<div 
+  x-data="{
+    names: ['Emily', 'Josh', 'Mia', 'Ethan', 'Ava', 'Noah', 'Sophia', 'Lucas', 'Olivia', 'Liam'],
+    selected: 'Click the button'
+  }"
+  class="container"
+>
 
-    <button 
-      @click="selected = names[Math.floor(Math.random() * names.length)]"
-      class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
-    >
-      Generate Name
-    </button>
-  </div>
-</main>
+  <h1 x-text="selected"></h1>
+
+  <button 
+    @click="selected = names[Math.floor(Math.random() * names.length)]"
+  >
+    Generate Name
+  </button>
+
+</div>
