@@ -1,7 +1,23 @@
 ---
 layout: layout.liquid
-title: 11ty Boilerplate
+title: Random Name Generator
 ---
 
-<h1>Yet Another 11ty <strong>Boilerplate</strong></h1>
-<img alt="pine" src="/images/pine.png" width="50" />
+<main class="bg-gray-100 flex items-center justify-center h-screen">
+  <div 
+    x-data="{
+      names: ['Emily', 'Josh', 'Mia', 'Ethan', 'Ava', 'Noah', 'Sophia', 'Lucas', 'Olivia', 'Liam'],
+      selected: 'Click the button!'
+    }"
+    class="bg-white p-6 rounded-lg shadow text-center"
+  >
+    <h1 class="text-3xl font-bold mb-4" x-text="selected"></h1>
+
+    <button 
+      @click="selected = names[Math.floor(Math.random() * names.length)]"
+      class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+    >
+      Generate Name
+    </button>
+  </div>
+</main>
